@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrunchJoy Snacks | Fresh, Crunchy Party & Event Snacks in Nairobi</title>
+  <!-- Load Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            crunch: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#EA580C',
+              700: '#C2410C',
+              900: '#1C1917',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom range slider styling for smooth mobile touch */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 9999px;
+      background: #FDE68A;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -8px;
+      background-color: #EA580C;
+      height: 26px;
+      width: 26px;
+      border-radius: 9999px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+    }
+    /* Subtle animated pattern background for hero */
+    .hero-pattern {
+      background-color: #1C1917;
+      background-image:
+        radial-gradient(at 15% 20%, rgba(245, 158, 11, 0.28) 0px, transparent 50%),
+        radial-gradient(at 85% 15%, rgba(234, 88, 12, 0.25) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(251, 191, 36, 0.18) 0px, transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Sticky Mobile-First Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 font-extrabold text-xl tracking-tight text-stone-900">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-white text-lg shadow-md">
+          ⭐
+        </span>
+        <span>Crunch<span class="text-orange-600">Joy</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-stone-600">
+        <a href="#packages" class="hover:text-orange-600 transition">Packages</a>
+        <a href="#calculator" class="hover:text-orange-600 transition">Party Calculator</a>
+        <a href="#wholesale" class="hover:text-orange-600 transition">Kiosk Wholesale</a>
+      </nav>
+
+      <a href="#calculator" class="inline-flex items-center gap-1.5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold px-4 py-2 rounded-full shadow-sm transition active:scale-95">
+        <span>Build Pack</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero Section -->
+    <section class="hero-pattern text-white pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full mb-6">
+            <span>🔥</span>
+            <span>Freshly Fried Daily in Nairobi • Zero Soggy Packs</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight mb-5">
+            Fresh, Crunchy Party Snacks —
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500">
+              Delivered Ready for Your Event
+            </span>
+          </h1>
+
+          <p class="text-stone-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Crispy golden <strong class="text-white">Stars, Pipes &amp; Numbers</strong> heat-sealed airtight for kids’ birthdays, house parties, weddings, school canteens, and kiosks across Nairobi.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="#calculator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-stone-950 font-extrabold text-base px-7 py-3.5 rounded-full shadow-lg shadow-orange-600/30 transition transform hover:-translate-y-0.5 active:scale-95">
+              <span>🎉</span>
+              <span>Build a Party Pack</span>
+            </a>
+            <a id="hero-wa-btn" href="https://wa.me/254789574046?text=Hi%20CrunchJoy%20Snacks!%20I%E2%80%99d%20like%20to%20order%20fresh%20party%20snacks%20in%20Nairobi." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base px-7 py-3.5 rounded-full shadow-lg shadow-emerald-900/40 transition transform hover:-translate-y-0.5 active:scale-95">
+              <span>💬</span>
+              <span>Order on WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Badges -->
+          <div class="mt-8 pt-6 border-t border-white/10 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-center lg:text-left">
+            <div>
+              <p class="text-amber-400 font-extrabold text-lg sm:text-xl">100%</p>
+              <p class="text-stone-400 text-xs">Fresh Oil &amp; Crisp</p>
+            </div>
+            <div>
+              <p class="text-amber-400 font-extrabold text-lg sm:text-xl">24 Hr</p>
+              <p class="text-stone-400 text-xs">Nairobi Delivery</p>
+            </div>
+            <div>
+              <p class="text-amber-400 font-extrabold text-lg sm:text-xl">Custom</p>
+              <p class="text-stone-400 text-xs">Birthday Stickers</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 p-2 border border-white/15 shadow-2xl">
+            <img
+              src="1000174593.jpg"
+              onerror="this.src='https://placehold.co/600x480/F59E0B/1C1917?text=CrunchJoy+Snacks%0AStars+%E2%80%A2+Pipes+%E2%80%A2+Numbers'"
+              alt="Freshly fried colorful CrunchJoy snack pipes"
+              class="w-full h-72 sm:h-80 rounded-2xl object-cover shadow-inner"
+            />
+            <!-- Floating Snack Badges -->
+            <div class="absolute -bottom-4 left-4 right-4 sm:left-6 sm:right-6 bg-white text-stone-900 rounded-2xl p-3.5 shadow-xl flex items-center justify-between border border-amber-100">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-xl">🎁</div>
+                <div>
+                  <p class="text-xs font-semibold text-stone-500 uppercase tracking-wide">Most Popular</p>
+                  <p class="text-sm font-extrabold text-stone-900">Kids’ Birthday Loot Bags</p>
+                </div>
+              </div>
+              <span class="bg-orange-100 text-orange-700 font-extrabold text-xs px-3 py-1.5 rounded-full">
+                From KES 200
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Three Core Package Cards -->
+    <section id="packages" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-orange-600 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2">Simple, Ready-to-Order Bundles</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-stone-900 tracking-tight mb-3">
+          Pick the Pack That Fits Your Crowd
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base">
+          Every pouch is heat-sealed in crystal-clear food-grade PP bags to lock in maximum crunch.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Card 1: Kids' Birthday Loot-Bag Pack -->
+        <article class="bg-white rounded-3xl border-2 border-amber-400 shadow-lg shadow-amber-100/80 p-6 sm:p-7 flex flex-col relative">
+          <span class="absolute -top-3.5 left-6 bg-orange-600 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+            Event Favorite
+          </span>
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl mb-5">🎂</div>
+          <h3 class="text-xl font-extrabold text-stone-900 mb-2">Kids’ Birthday Loot-Bag Pack</h3>
+          <p class="text-stone-600 text-sm mb-5 leading-relaxed">
+            Ready-to-hand-out <strong>20, 30, or 50 individual 25g pouches</strong> mixing crispy Stars, Numbers &amp; Pipes. Optional custom birthday name sticker included.
+          </p>
+          <ul class="space-y-2.5 text-sm text-stone-700 mb-7 flex-1">
+            <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">✓</span><span>Mild Salted kid-friendly crunch</span></li>
+            <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">✓</span><span>Optional <em>“Happy Birthday, Leo!”</em> sticker (+KES 300 flat)</span></li>
+            <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">✓</span><span>Packed neat inside one party box</span></li>
+          </ul>
+          <a href="#calculator" class="w-full inline-flex items-center justify-center bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-xl transition active:scale-95">
+            Customize Loot Bags
+          </a>
+        </article>
+
+        <!-- Card 2: Event & Lounge Grazing Tubs -->
+        <article class="bg-white rounded-3xl border border-stone-200 shadow-md p-6 sm:p-7 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center text-2xl mb-5">🥣</div>
+          <h3 class="text-xl font-extrabold text-stone-900 mb-2">Event &amp; Lounge Grazing Tubs</h3>
+          <p class="text-stone-600 text-sm mb-5 leading-relaxed">
+            Large <strong>250g to 1 kg bulk sealed bags &amp; tubs</strong> built for house parties, chama meetings, football nights, weddings, and bars.
+          </p>
+          <ul class="space-y-2.5 text-sm text-stone-700 mb-7 flex-1">
+            <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">✓</span><span>Flavors: Salted, Paprika, Chilli-Lemon &amp; Chat Masala</span></li>
+            <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">✓</span><span>Bold, airy crunch that pairs with drinks</span></li>
+            <li class="flex items-start gap-2"><span class="text-orange-500 font-bold">✓</span><span>Easy to pour straight into serving bowls</span></li>
+          </ul>
+          <a href="https://wa.me/254789574046?text=Hi%20CrunchJoy!%20I%E2%80%99d%20like%20to%20order%20Event%20%26%20Lounge%20Grazing%20Tubs%20(250g-1kg)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center bg-stone-900 hover:bg-stone-800 text-white font-bold py-3 rounded-xl transition active:scale-95">
+            Order Bulk Tubs
+          </a>
+        </article>
+
+        <!-- Card 3: Kiosk / School Canteen Wholesale Bale -->
+        <article class="bg-white rounded-3xl border border-stone-200 shadow-md p-6 sm:p-7 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-2xl mb-5">🏪</div>
+          <h3 class="text-xl font-extrabold text-stone-900 mb-2">Kiosk &amp; Canteen Wholesale</h3>
+          <p class="text-stone-600 text-sm mb-5 leading-relaxed">
+            Fast-moving <strong>5-dozen or 10-dozen outer bales</strong> designed for retail kiosks, mini-marts, and school canteens seeking strong margins.
+          </p>
+          <ul class="space-y-2.5 text-sm text-stone-700 mb-7 flex-1">
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>KES 90/dozen</strong> (25g packs retailing at KES 10)</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>KES 180/dozen</strong> (50g packs retailing at KES 20)</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Reliable twice-weekly Nairobi restock</span></li>
+          </ul>
+          <a href="#wholesale" class="w-full inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition active:scale-95">
+            View Wholesale Rates
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2.5 Freshly Fried Proof Gallery -->
+    <section class="pb-16 sm:pb-20 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block text-orange-600 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2">Real Product • Freshly Fried Daily</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-stone-900 tracking-tight mb-3">
+          Straight Out of Our Fryer
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base">
+          Vibrant, light, and crunchy—packed airtight the moment they cool so every bite stays crispy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Photo 1: Pipes -->
+        <div class="group relative rounded-3xl overflow-hidden shadow-lg border border-stone-200 bg-stone-900">
+          <img
+            src="1000174593.jpg"
+            onerror="this.src='https://placehold.co/600x400/F59E0B/1C1917?text=Crispy+Rainbow+Pipes'"
+            alt="Crispy colorful fried snack pipes"
+            class="w-full h-64 sm:h-80 object-cover transition duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent flex flex-col justify-end p-6">
+            <span class="inline-block w-fit bg-amber-400 text-stone-950 text-xs font-extrabold px-2.5 py-1 rounded-full mb-2">
+              Bestseller
+            </span>
+            <h3 class="text-white font-extrabold text-xl">Crispy Rainbow Pipes</h3>
+            <p class="text-stone-200 text-sm">Light, airy crunch — a huge hit for kids’ parties and kiosks.</p>
+          </div>
+        </div>
+
+        <!-- Photo 2: Numbers -->
+        <div class="group relative rounded-3xl overflow-hidden shadow-lg border border-stone-200 bg-stone-900">
+          <img
+            src="1797491807468.jpg"
+            onerror="this.src='https://placehold.co/600x400/EA580C/FFFFFF?text=Fresh+Fried+Numbers'"
+            alt="Freshly fried colorful number snacks"
+            class="w-full h-64 sm:h-80 object-cover transition duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent flex flex-col justify-end p-6">
+            <span class="inline-block w-fit bg-emerald-400 text-stone-950 text-xs font-extrabold px-2.5 py-1 rounded-full mb-2">
+              Fresh Batch
+            </span>
+            <h3 class="text-white font-extrabold text-xl">Fun Numbers &amp; Shapes</h3>
+            <p class="text-stone-200 text-sm">Puffed golden in fresh oil—perfect for school bags and birthday loot boxes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Party Snack Calculator & Order Builder -->
+    <section id="calculator" class="py-16 sm:py-20 px-4 sm:px-6 bg-amber-50/70 border-y border-amber-200/70">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="inline-block bg-orange-100 text-orange-700 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            Instant Estimate &amp; Checkout
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-stone-900 tracking-tight mb-2">
+            Party Snack Calculator
+          </h2>
+          <p class="text-stone-600 text-sm sm:text-base">
+            Slide your guest count, pick your shapes and flavors, and send your order straight to WhatsApp.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-xl border border-amber-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <!-- Controls Side -->
+          <div class="lg:col-span-7 p-6 sm:p-8 space-y-7">
+            <!-- Guest / Pack Slider -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <label for="guestSlider" class="font-bold text-stone-900 text-sm sm:text-base">
+                  1. Number of Guests / 25g Pouches
+                </label>
+                <span id="guestCountDisplay" class="bg-orange-100 text-orange-700 font-black text-lg px-3.5 py-1 rounded-xl">
+                  30 packs
+                </span>
+              </div>
+              <input type="range" id="guestSlider" min="10" max="200" step="5" value="30" class="w-full" />
+              <div class="flex justify-between text-xs font-medium text-stone-500 mt-2">
+                <span>10 packs</span>
+                <span>50 packs</span>
+                <span>100 packs</span>
+                <span>200 packs</span>
+              </div>
+            </div>
+
+            <!-- Snack Shapes Selector Chips -->
+            <div>
+              <p class="font-bold text-stone-900 text-sm sm:text-base mb-3">2. Choose Snack Shape</p>
+              <div id="shapeChips" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" data-value="Rainbow Mix" class="shape-chip active-chip px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition text-center">
+                  🌈 Rainbow Mix
+                </button>
+                <button type="button" data-value="Stars" class="shape-chip px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition text-center">
+                  ⭐ Stars
+                </button>
+                <button type="button" data-value="Pipes" class="shape-chip px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition text-center">
+                  🥢 Pipes
+                </button>
+                <button type="button" data-value="Numbers" class="shape-chip px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition text-center">
+                  🔢 Numbers
+                </button>
+              </div>
+            </div>
+
+            <!-- Flavors Selector Chips -->
+            <div>
+              <p class="font-bold text-stone-900 text-sm sm:text-base mb-3">3. Pick Your Flavor</p>
+              <div id="flavorChips" class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-value="Mild Salted for Kids" class="flavor-chip active-chip px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition text-center">
+                  🧂 Mild Salted (Kids)
+                </button>
+                <button type="button" data-value="Paprika" class="flavor-chip px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition text-center">
+                  🌶️ Paprika
+                </button>
+                <button type="button" data-value="Chilli-Lemon" class="flavor-chip px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition text-center">
+                  🍋 Chilli-Lemon
+                </button>
+                <button type="button" data-value="Chat Masala" class="flavor-chip px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 transition text-center">
+                  ✨ Chat Masala
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Birthday Name Stickers Toggle -->
+            <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" id="stickerToggle" class="mt-1 w-5 h-5 rounded text-orange-600 accent-orange-600 focus:ring-orange-500 cursor-pointer" />
+                <div class="flex-1">
+                  <span class="font-bold text-stone-900 text-sm block">
+                    Add Custom Birthday Name Stickers
+                    <span class="text-orange-600 font-extrabold">(+KES 300 flat fee)</span>
+                  </span>
+                  <span class="text-xs text-stone-500">Printed glossy labels stuck cleanly on every party pouch.</span>
+                </div>
+              </label>
+
+              <div id="stickerInputWrapper" class="mt-3.5 hidden">
+                <label for="stickerMessage" class="block text-xs font-semibold text-stone-700 mb-1.5">
+                  Message to print on the stickers:
+                </label>
+                <input
+                  type="text"
+                  id="stickerMessage"
+                  placeholder="e.g. Happy 6th Birthday, Leo!"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary & WhatsApp Checkout Side -->
+          <div class="lg:col-span-5 bg-stone-900 text-white p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-extrabold text-amber-400 mb-5 flex items-center gap-2">
+                <span>🧾</span> Your Order Summary
+              </h3>
+
+              <div class="space-y-3 text-sm border-b border-white/10 pb-5 mb-5">
+                <div class="flex justify-between">
+                  <span class="text-stone-400">Quantity</span>
+                  <span id="summaryQty" class="font-bold text-white">30 pouches (25g)</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-stone-400">Unit Rate</span>
+                  <span id="summaryUnitRate" class="font-semibold text-amber-300">KES 10 / pack</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-stone-400">Shape</span>
+                  <span id="summaryShape" class="font-semibold text-white">Rainbow Mix</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-stone-400">Flavor</span>
+                  <span id="summaryFlavor" class="font-semibold text-white">Mild Salted for Kids</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-stone-400">Custom Stickers</span>
+                  <span id="summaryStickerFee" class="font-semibold text-stone-300">KES 0</span>
+                </div>
+              </div>
+
+              <div class="flex items-end justify-between mb-6">
+                <div>
+                  <p class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Estimated Total</p>
+                  <p id="tierBadge" class="text-[11px] text-emerald-400 font-medium mt-0.5">Standard Event Rate</p>
+                </div>
+                <p id="summaryTotal" class="text-3xl font-black text-amber-400 tracking-tight">
+                  KES 300
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <a
+                id="whatsappOrderBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-black text-base py-4 px-5 rounded-2xl shadow-lg shadow-emerald-950/50 transition transform hover:-translate-y-0.5 active:scale-95"
+              >
+                <span>📲</span>
+                <span>Send Order on WhatsApp</span>
+              </a>
+              <p class="text-[11px] text-stone-400 text-center mt-3 leading-relaxed">
+                Opens WhatsApp with your exact order pre-filled. Delivery fee depends on your Nairobi estate.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Wholesale & Kiosk Pricing Table -->
+    <section id="wholesale" class="py-16 sm:py-20 px-4 sm:px-6 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block text-emerald-700 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2">For Shops, Kiosks &amp; Canteens</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-stone-900 tracking-tight mb-3">
+          Wholesale &amp; Kiosk Pricing
+        </h2>
+        <p class="text-stone-600 text-sm sm:text-base">
+          Stock fast-moving crispy Stars, Pipes &amp; Numbers with reliable margins for your retail counter.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-md border border-stone-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-900 text-white text-xs sm:text-sm uppercase tracking-wider">
+                <th class="py-4 px-5 font-bold">Pack / Bundle</th>
+                <th class="py-4 px-5 font-bold">Net Weight</th>
+                <th class="py-4 px-5 font-bold">Wholesale Rate</th>
+                <th class="py-4 px-5 font-bold">Suggested Retail</th>
+                <th class="py-4 px-5 font-bold">Shop Profit</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 text-sm">
+              <tr class="hover:bg-amber-50/50 transition">
+                <td class="py-4 px-5 font-bold text-stone-900">1 Dozen (12 Packs)</td>
+                <td class="py-4 px-5 text-stone-600">25g / pack</td>
+                <td class="py-4 px-5 font-extrabold text-orange-600">KES 90</td>
+                <td class="py-4 px-5 text-stone-700">KES 10 / pack</td>
+                <td class="py-4 px-5 font-bold text-emerald-700">+KES 30 / doz</td>
+              </tr>
+              <tr class="hover:bg-amber-50/50 transition">
+                <td class="py-4 px-5 font-bold text-stone-900">1 Dozen (12 Packs)</td>
+                <td class="py-4 px-5 text-stone-600">50g / pack</td>
+                <td class="py-4 px-5 font-extrabold text-orange-600">KES 180</td>
+                <td class="py-4 px-5 text-stone-700">KES 20 / pack</td>
+                <td class="py-4 px-5 font-bold text-emerald-700">+KES 60 / doz</td>
+              </tr>
+              <tr class="bg-amber-50/40 hover:bg-amber-50 transition">
+                <td class="py-4 px-5 font-bold text-stone-900">5-Dozen Bale (60 Packs)</td>
+                <td class="py-4 px-5 text-stone-600">25g / pack</td>
+                <td class="py-4 px-5 font-extrabold text-orange-600">KES 450</td>
+                <td class="py-4 px-5 text-stone-700">KES 10 / pack</td>
+                <td class="py-4 px-5 font-bold text-emerald-700">+KES 150 / bale</td>
+              </tr>
+              <tr class="bg-amber-50/40 hover:bg-amber-50 transition">
+                <td class="py-4 px-5 font-bold text-stone-900">5-Dozen Bale (60 Packs)</td>
+                <td class="py-4 px-5 text-stone-600">50g / pack</td>
+                <td class="py-4 px-5 font-extrabold text-orange-600">KES 900</td>
+                <td class="py-4 px-5 text-stone-700">KES 20 / pack</td>
+                <td class="py-4 px-5 font-bold text-emerald-700">+KES 300 / bale</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-stone-50 border-t border-stone-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-stone-600">
+          <p>
+            <strong class="text-stone-900">Minimum Delivery Order:</strong> 5 Dozens (KES 450) within Parklands, Ngara &amp; Westlands. Same-day dispatch via local rider.
+          </p>
+          <a href="https://wa.me/254789574046?text=Hi%20CrunchJoy!%20I%E2%80%99m%20a%20shopkeeper%20interested%20in%20wholesale%20bales%20for%20my%20kiosk." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl transition">
+            <span>Request Wholesale Restock</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Footer -->
+  <footer class="bg-stone-900 text-stone-300 py-10 px-4 sm:px-6 border-t border-stone-800">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div>
+        <div class="flex items-center justify-center sm:justify-start gap-2 font-extrabold text-lg text-white mb-1">
+          <span>⭐</span>
+          <span>Crunch<span class="text-amber-400">Joy</span> Snacks</span>
+        </div>
+        <p class="text-xs text-stone-400">
+          Freshly fried daily in Nairobi • Parklands, Westlands, Ngara &amp; City-wide rider delivery.
+        </p>
+      </div>
+
+      <div class="text-xs text-stone-400 sm:text-right space-y-1">
+        <p>Orders &amp; Custom Stickers via WhatsApp: <strong class="text-white">+254 789 574 046</strong></p>
+        <p>© 2026 CrunchJoy Snacks Kenya. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Calculator Logic -->
+  <script>
+    (function () {
+      // Live WhatsApp number for CrunchJoy Snacks
+      const WHATSAPP_NUMBER = '254789574046';
+      const STICKER_FLAT_FEE = 300;
+
+      // State
+      let selectedShape = 'Rainbow Mix';
+      let selectedFlavor = 'Mild Salted for Kids';
+
+      // DOM Elements
+      const guestSlider = document.getElementById('guestSlider');
+      const guestCountDisplay = document.getElementById('guestCountDisplay');
+      const stickerToggle = document.getElementById('stickerToggle');
+      const stickerInputWrapper = document.getElementById('stickerInputWrapper');
+      const stickerMessageInput = document.getElementById('stickerMessage');
+
+      const summaryQty = document.getElementById('summaryQty');
+      const summaryUnitRate = document.getElementById('summaryUnitRate');
+      const summaryShape = document.getElementById('summaryShape');
+      const summaryFlavor = document.getElementById('summaryFlavor');
+      const summaryStickerFee = document.getElementById('summaryStickerFee');
+      const summaryTotal = document.getElementById('summaryTotal');
+      const tierBadge = document.getElementById('tierBadge');
+      const whatsappOrderBtn = document.getElementById('whatsappOrderBtn');
+
+      const shapeChips = document.querySelectorAll('.shape-chip');
+      const flavorChips = document.querySelectorAll('.flavor-chip');
+
+      // Helper to style active vs inactive chips
+      function updateChipStyles(chips, activeValue) {
+        chips.forEach((chip) => {
+          const isActive = chip.getAttribute('data-value') === activeValue;
+          if (isActive) {
+            chip.classList.add('bg-orange-600', 'border-orange-600', 'text-white', 'shadow-sm');
+            chip.classList.remove('bg-white', 'border-stone-200', 'text-stone-700', 'hover:border-amber-400');
+          } else {
+            chip.classList.remove('bg-orange-600', 'border-orange-600', 'text-white', 'shadow-sm');
+            chip.classList.add('bg-white', 'border-stone-200', 'text-stone-700', 'hover:border-amber-400');
+          }
+        });
+      }
+
+      // Compute dynamic unit price (bulk discount at 60+ and 120+ packs)
+      function getUnitRate(qty) {
+        if (qty >= 120) return { rate: 8, label: 'Super Bulk Rate (120+ packs)' };
+        if (qty >= 60) return { rate: 9, label: 'Bulk Event Rate (60+ packs)' };
+        return { rate: 10, label: 'Standard Event Rate' };
+      }
+
+      // Recalculate totals and update WhatsApp link
+      function recalculate() {
+        const qty = parseInt(guestSlider.value, 10);
+        const { rate, label } = getUnitRate(qty);
+        const hasStickers = stickerToggle.checked;
+        const stickerFee = hasStickers ? STICKER_FLAT_FEE : 0;
+        const subtotal = qty * rate;
+        const total = subtotal + stickerFee;
+        const customText = stickerMessageInput.value.trim();
+
+        // Update UI displays
+        guestCountDisplay.textContent = `${qty} packs`;
+        summaryQty.textContent = `${qty} pouches (25g)`;
+        summaryUnitRate.textContent = `KES ${rate} / pack`;
+        summaryShape.textContent = selectedShape;
+        summaryFlavor.textContent = selectedFlavor;
+        summaryStickerFee.textContent = hasStickers ? `KES ${STICKER_FLAT_FEE}` : 'KES 0';
+        summaryStickerFee.className = hasStickers ? 'font-semibold text-amber-300' : 'font-semibold text-stone-400';
+        summaryTotal.textContent = `KES ${total.toLocaleString('en-KE')}`;
+        tierBadge.textContent = label;
+
+        // Build pre-filled WhatsApp message
+        const lines = [
+          'Hi CrunchJoy Snacks! 🎉 I would like to place a party snack order:',
+          `• Quantity: ${qty} pouches (25g each)`,
+          `• Shape: ${selectedShape}`,
+          `• Flavor: ${selectedFlavor}`,
+          hasStickers
+            ? `• Custom Birthday Stickers: YES (+KES ${STICKER_FLAT_FEE})${customText ? ` — Text: "${customText}"` : ''}`
+            : '• Custom Birthday Stickers: No',
+          `• Estimated Total: KES ${total.toLocaleString('en-KE')}`,
+          '',
+          'Please confirm delivery availability and M-Pesa details. Thank you!'
+        ];
+
+        const encodedMessage = encodeURIComponent(lines.join('\n'));
+        whatsappOrderBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+      }
+
+      // Wire up event listeners
+      guestSlider.addEventListener('input', recalculate);
+      stickerMessageInput.addEventListener('input', recalculate);
+
+      stickerToggle.addEventListener('change', () => {
+        stickerInputWrapper.classList.toggle('hidden', !stickerToggle.checked);
+        recalculate();
+      });
+
+      shapeChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          selectedShape = chip.getAttribute('data-value');
+          updateChipStyles(shapeChips, selectedShape);
+          recalculate();
+        });
+      });
+
+      flavorChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          selectedFlavor = chip.getAttribute('data-value');
+          updateChipStyles(flavorChips, selectedFlavor);
+          recalculate();
+        });
+      });
+
+      // Initialize UI on load
+      updateChipStyles(shapeChips, selectedShape);
+      updateChipStyles(flavorChips, selectedFlavor);
+      recalculate();
+    })();
+  </script>
+</body>
+</html>
