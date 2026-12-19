@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -311,23 +312,26 @@
         <div class="bg-white rounded-3xl shadow-xl border border-amber-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <!-- Controls Side -->
           <div class="lg:col-span-7 p-6 sm:p-8 space-y-7">
-            <!-- Guest / Pack Slider -->
+            <!-- Bulk Event Weight Slider -->
             <div>
               <div class="flex items-center justify-between mb-3">
                 <label for="guestSlider" class="font-bold text-stone-900 text-sm sm:text-base">
-                  1. Number of Guests / 25g Pouches
+                  1. Event Bulk Quantity (2 kg Bags/Tubs)
                 </label>
                 <span id="guestCountDisplay" class="bg-orange-100 text-orange-700 font-black text-lg px-3.5 py-1 rounded-xl">
-                  30 packs
+                  2 kg
                 </span>
               </div>
-              <input type="range" id="guestSlider" min="10" max="200" step="5" value="30" class="w-full" />
+              <input type="range" id="guestSlider" min="2" max="20" step="2" value="2" class="w-full" />
               <div class="flex justify-between text-xs font-medium text-stone-500 mt-2">
-                <span>10 packs</span>
-                <span>50 packs</span>
-                <span>100 packs</span>
-                <span>200 packs</span>
+                <span>2 kg (1 bag)</span>
+                <span>6 kg (3 bags)</span>
+                <span>12 kg (6 bags)</span>
+                <span>20 kg (10 bags)</span>
               </div>
+              <p id="servesEstimate" class="text-xs text-stone-500 mt-2 font-medium">
+                Approx. serves 40–60 guests in party bowls.
+              </p>
             </div>
 
             <!-- Snack Shapes Selector Chips -->
@@ -404,12 +408,12 @@
 
               <div class="space-y-3 text-sm border-b border-white/10 pb-5 mb-5">
                 <div class="flex justify-between">
-                  <span class="text-stone-400">Quantity</span>
-                  <span id="summaryQty" class="font-bold text-white">30 pouches (25g)</span>
+                  <span class="text-stone-400">Bulk Quantity</span>
+                  <span id="summaryQty" class="font-bold text-white">2 kg (1 bulk pack)</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-stone-400">Unit Rate</span>
-                  <span id="summaryUnitRate" class="font-semibold text-amber-300">KES 10 / pack</span>
+                  <span class="text-stone-400">Bulk Rate</span>
+                  <span id="summaryUnitRate" class="font-semibold text-amber-300">KES 1,000 / 2 kg</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-stone-400">Shape</span>
@@ -428,10 +432,10 @@
               <div class="flex items-end justify-between mb-6">
                 <div>
                   <p class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Estimated Total</p>
-                  <p id="tierBadge" class="text-[11px] text-emerald-400 font-medium mt-0.5">Standard Event Rate</p>
+                  <p id="tierBadge" class="text-[11px] text-emerald-400 font-medium mt-0.5">Standard Bulk Event Rate</p>
                 </div>
                 <p id="summaryTotal" class="text-3xl font-black text-amber-400 tracking-tight">
-                  KES 300
+                  KES 1,000
                 </p>
               </div>
             </div>
@@ -559,6 +563,7 @@
       // DOM Elements
       const guestSlider = document.getElementById('guestSlider');
       const guestCountDisplay = document.getElementById('guestCountDisplay');
+      const servesEstimate = document.getElementById('servesEstimate');
       const stickerToggle = document.getElementById('stickerToggle');
       const stickerInputWrapper = document.getElementById('stickerInputWrapper');
       const stickerMessageInput = document.getElementById('stickerMessage');
@@ -589,27 +594,33 @@
         });
       }
 
-      // Compute dynamic unit price (bulk discount at 60+ and 120+ packs)
-      function getUnitRate(qty) {
-        if (qty >= 120) return { rate: 8, label: 'Super Bulk Rate (120+ packs)' };
-        if (qty >= 60) return { rate: 9, label: 'Bulk Event Rate (60+ packs)' };
-        return { rate: 10, label: 'Standard Event Rate' };
+      // Compute dynamic bulk price per 2 kg pack (discount at 6 kg+ and 12 kg+)
+      function getBulkRate(kg) {
+        if (kg >= 12) return { ratePer2Kg: 850, label: 'Super Event Rate (12 kg+)' };
+        if (kg >= 6) return { ratePer2Kg: 900, label: 'Party Bulk Rate (6 kg+)' };
+        return { ratePer2Kg: 1000, label: 'Standard Bulk Event Rate' };
       }
 
       // Recalculate totals and update WhatsApp link
       function recalculate() {
-        const qty = parseInt(guestSlider.value, 10);
-        const { rate, label } = getUnitRate(qty);
+        const kg = parseInt(guestSlider.value, 10);
+        const bags = kg / 2;
+        const { ratePer2Kg, label } = getBulkRate(kg);
         const hasStickers = stickerToggle.checked;
         const stickerFee = hasStickers ? STICKER_FLAT_FEE : 0;
-        const subtotal = qty * rate;
+        const subtotal = bags * ratePer2Kg;
         const total = subtotal + stickerFee;
         const customText = stickerMessageInput.value.trim();
 
+        // Approximate guest serving guide (1 kg serves ~20–30 guests in bowls)
+        const minGuests = kg * 20;
+        const maxGuests = kg * 30;
+
         // Update UI displays
-        guestCountDisplay.textContent = `${qty} packs`;
-        summaryQty.textContent = `${qty} pouches (25g)`;
-        summaryUnitRate.textContent = `KES ${rate} / pack`;
+        guestCountDisplay.textContent = `${kg} kg`;
+        servesEstimate.textContent = `Approx. serves ${minGuests}–${maxGuests} guests in party bowls.`;
+        summaryQty.textContent = `${kg} kg (${bags} ${bags === 1 ? 'pack' : 'packs'} × 2 kg)`;
+        summaryUnitRate.textContent = `KES ${ratePer2Kg.toLocaleString('en-KE')} / 2 kg`;
         summaryShape.textContent = selectedShape;
         summaryFlavor.textContent = selectedFlavor;
         summaryStickerFee.textContent = hasStickers ? `KES ${STICKER_FLAT_FEE}` : 'KES 0';
@@ -619,8 +630,8 @@
 
         // Build pre-filled WhatsApp message
         const lines = [
-          'Hi CrunchJoy Snacks! 🎉 I would like to place a party snack order:',
-          `• Quantity: ${qty} pouches (25g each)`,
+          'Hi CrunchJoy Snacks! 🎉 I would like to place a BULK event snack order:',
+          `• Bulk Quantity: ${kg} kg (${bags} × 2 kg sealed ${bags === 1 ? 'bag' : 'bags'})`,
           `• Shape: ${selectedShape}`,
           `• Flavor: ${selectedFlavor}`,
           hasStickers
@@ -668,3 +679,4 @@
   </script>
 </body>
 </html>
+```
